@@ -1,24 +1,36 @@
-import React from "react";
-import ContactForm from "./ContactForm";
-import ContactInfo from "./ContactInfo";
-
+import React from 'react'
+import ContactForm from './ContactForm'
+import ContactInfo from './ContactInfo'
 
 const Contact: React.FC = () => {
   return (
-    <main id="main" className="min-h-screen bg-neutral-50 flex  items-center">
-      <section id="contact-section" className="container  mx-auto px-4 py-16">
-        <div className="max-w-10xl mx-auto pb-20">
-          <h1 className="text-4xl font-bold text-neutral-900 mb-8 text-center pb-10">
-            Get in Touch
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <section id="contact" className="section contact-section">
+      <div className="container-wide">
+        <div className="contact-intro">
+          <p className="eyebrow">Let&apos;s build something useful</p>
+          <h2>Have a role, project or product problem worth solving?</h2>
+          <p>
+            I&apos;m open to remote full-stack, product engineering, technical
+            product and software implementation opportunities with teams across
+            New Zealand and Australia.
+          </p>
+        </div>
+
+        <div className="contact-grid">
+          <ContactInfo />
+          <div className="contact-form-wrap">
+            <div className="form-header">
+              <span>NEW MESSAGE</span>
+              <span className="status-indicator">
+                <i aria-hidden="true" /> AVAILABLE
+              </span>
+            </div>
             <ContactForm />
-            <ContactInfo />
           </div>
         </div>
-      </section>
-    </main>
-  );
-};
+      </div>
+    </section>
+  )
+}
 
-export default Contact;
+export default Contact

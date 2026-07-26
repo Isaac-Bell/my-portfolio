@@ -55,46 +55,46 @@ const ContactForm: React.FC = () => {
   }
 
   return (
-    <div className="bg-white p-8 rounded-lg shadow-sm">
-      <form onSubmit={handleSubmit}>
-        <div className="mb-6">
+    <form className="contact-form" onSubmit={handleSubmit}>
+        <div className="form-field">
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-neutral-700 mb-2"
           >
             Name
           </label>
           <input
             type="text"
             id="name"
+            name="name"
+            autoComplete="name"
             value={formData.name}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-md border border-neutral-300 focus:ring-2 focus:ring-neutral-400 text-black focus:outline-none"
             placeholder="Your name"
+            required
           />
         </div>
 
-        <div className="mb-6">
+        <div className="form-field">
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-neutral-700 mb-2 "
           >
             Email
           </label>
           <input
             type="email"
             id="email"
+            name="email"
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-md border border-neutral-300 focus:ring-2 focus:ring-neutral-400 focus:outline-none text-black"
             placeholder="your@email.com"
+            required
           />
         </div>
 
-        <div className="mb-6">
+        <div className="form-field">
           <label
             htmlFor="message"
-            className="block text-sm font-medium text-neutral-700 mb-2"
           >
             Message
           </label>
@@ -103,30 +103,30 @@ const ContactForm: React.FC = () => {
             rows={6}
             value={formData.message}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-md border border-neutral-300 focus:ring-2 focus:ring-neutral-400 focus:outline-none text-black placeholder-gray-400"
-            placeholder="Your message"
+            placeholder="Tell me a little about the opportunity..."
+            required
           ></textarea>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-neutral-900 text-white py-3 px-6 rounded-md hover:bg-neutral-800 transition-all duration-200 transform hover:-translate-y-0.5"
+          className="button button-primary form-submit"
           disabled={loading}
         >
-          {loading ? 'Sending...' : 'Send Message'}
+          {loading ? 'Sending...' : 'Send message'}
+          {!loading && <span aria-hidden="true">→</span>}
         </button>
 
         {status && (
           <p
-            className={`mt-4 text-center ${
-              status.type === 'success' ? 'text-green-500' : 'text-red-500'
-            }`}
+            className={`form-status form-status-${status.type}`}
+            role="status"
+            aria-live="polite"
           >
             {status.message}
           </p>
         )}
       </form>
-    </div>
   )
 }
 

@@ -1,41 +1,35 @@
-import React from "react";
-
-interface Skill {
-  name: string;
-  level: number; // Skill proficiency percentage (e.g., 90 for 90%)
-}
+import React from 'react'
 
 interface SkillCardProps {
-  title: string;
-  icon: string; // FontAwesome icon class (e.g., "fa-code")
-  skills: Skill[];
+  index: number
+  title: string
+  icon: string
+  description: string
+  skills: string[]
 }
 
-const SkillCard: React.FC<SkillCardProps> = ({ title, icon, skills }) => {
+const SkillCard: React.FC<SkillCardProps> = ({
+  index,
+  title,
+  icon,
+  description,
+  skills,
+}) => {
   return (
-    <div className="bg-white p-6 rounded-xl shadow-sm border border-neutral-200">
-      <div className="flex items-center mb-6">
-        <i className={`fa-solid ${icon} text-2xl mr-3`}></i>
-        <h3 className="text-xl font-bold">{title}</h3>
+    <article className="skill-card">
+      <div className="skill-card-heading">
+        <span>0{index}</span>
+        <i className={`fa-solid ${icon}`} aria-hidden="true" />
       </div>
-      <div className="space-y-4">
-        {skills.map((skill, index) => (
-          <div key={index}>
-            <div className="flex justify-between mb-1">
-              <span className="text-sm font-medium">{skill.name}</span>
-              <span className="text-sm">{skill.level}%</span>
-            </div>
-            <div className="w-full bg-neutral-200 rounded-full h-2">
-              <div
-                className="bg-neutral-800 h-2 rounded-full"
-                style={{ width: `${skill.level}%` }}
-              ></div>
-            </div>
-          </div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div className="skill-tags">
+        {skills.map((skill) => (
+          <span key={skill}>{skill}</span>
         ))}
       </div>
-    </div>
-  );
-};
+    </article>
+  )
+}
 
-export default SkillCard;
+export default SkillCard

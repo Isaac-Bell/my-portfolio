@@ -1,73 +1,65 @@
-# 🚀 My Portfolio
+# Isaac Moses Bell — Portfolio
 
-Welcome to my personal portfolio! This project showcases my skills, experience, and work in software development and project management. Built with modern web technologies, it delivers a smooth and engaging experience.
+Personal portfolio for Isaac Moses Bell: a product-minded full-stack developer with
+more than a decade of construction delivery and project-management experience.
 
-## 🌟 Features
+The site presents software and construction as complementary disciplines:
+practical problem-solving, clear systems, dependable delivery and end-to-end
+ownership.
 
-- **Sleek & Interactive Design** – Clean UI with smooth transitions  
-- **Matrix-Style Background** – Animated matrix effect for a futuristic aesthetic  
-- **Career Timeline** – Interactive journey of my professional experience  
-- **Skills & Projects** – Showcasing my expertise and past work  
-- **Contact Form with PostgreSQL & Nodemailer** – Secure email handling & message storage  
-- **Responsive & Fast** – Optimized for all screen sizes  
+## Highlights
 
-## 🛠 Tech Stack
+- Responsive, mobile-first layout with accessible navigation
+- Hybrid construction/software visual system built in CSS
+- Product case studies for NeonTrade and Aimer Farming
+- Current-first career timeline spanning software and construction
+- Keyboard-accessible product-demo modals
+- Contact form backed by PostgreSQL and Nodemailer
+- Admin authentication and message management
 
-- **Frontend:** React, Next.js, Tailwind CSS, Framer Motion  
-- **Backend:** Node.js, Express.js  
-- **Database:** PostgreSQL  
-- **Email Handling:** Nodemailer with OAuth2 authentication  
-- **Animations:** Framer Motion, CSS Scroll Snapping  
+## Stack
 
-## 🚀 Getting Started
+- Next.js 15, React 19 and TypeScript
+- CSS and Framer Motion
+- Prisma and PostgreSQL
+- NextAuth
+- Nodemailer
+- Vercel Analytics
 
-### Prerequisites  
-Make sure you have the following installed:  
-- [Node.js](https://nodejs.org/) (v16+ recommended)  
-- [PostgreSQL](https://www.postgresql.org/) (if using a local database)  
-- [Git](https://git-scm.com/)  
+## Local development
 
-### Installation  
+Use Node.js 20 or newer.
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/my-portfolio.git
-
-# Navigate to the project folder
+git clone https://github.com/Isaac-Bell/my-portfolio.git
 cd my-portfolio
-
-# Install dependencies
-npm install
-
-
-``` 
-
-### Enviroment Variables
-Create a .env.local file in the root of the project and add the following variables:
-
-```bash 
-DATABASE_URL=your_postgresql_connection_string
-EMAIL_USER=your_email@example.com
-EMAIL_PASS=your_email_password_or_app_password
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+npm ci
 ```
 
-### Running The Project 
+Create `.env.local` with the services you intend to use:
+
 ```bash
-# Start the PostgreSQL database (if running locally)
-sudo service postgresql start
-
-# Run database migrations (if needed)
-npx prisma migrate dev --name init
-
-# Start the development server
-npm run dev
-
+DATABASE_URL=
+EMAIL_USER=
+EMAIL_PASS=
+NEXTAUTH_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+ADMIN_EMAILS=
 ```
 
-The site will now be running at http://localhost:3000.
+Generate the Prisma client and start the site:
 
-📬 Contact
-Feel free to connect with me via email or LinkedIn! 🚀
+```bash
+npx prisma generate
+npm run dev
+```
 
-Built with ❤️ and passion for coding.
+Open `http://localhost:3000`.
+
+## Production check
+
+```bash
+npm run build
+npm run start
+```
