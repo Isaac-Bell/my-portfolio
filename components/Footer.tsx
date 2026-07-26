@@ -11,9 +11,9 @@ const Footer: React.FC = () => {
     <footer className="site-footer">
       <div className="container-wide footer-inner">
         <a className="brand-mark" href="#hero">
-          Isaac Bell<span aria-hidden="true">.</span>
+          Isaac Moses Bell<span aria-hidden="true">.</span>
         </a>
-        <p>© {date} Isaac Bell. Built with purpose.</p>
+        <p>© {date} Isaac Moses Bell. Built with purpose.</p>
         <a href="#hero">
           Back to top <span aria-hidden="true">↑</span>
         </a>

@@ -32,7 +32,7 @@ const AboutMe: React.FC = () => {
                 src="/isaac.jpg"
                 fill
                 sizes="(max-width: 840px) 88vw, 38vw"
-                alt="Isaac Bell"
+                alt="Isaac Moses Bell"
                 priority={false}
               />
             </div>

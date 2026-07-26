@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Isaac Bell | Full-Stack Developer &amp; Product Builder</title>
+        <title>Isaac Moses Bell | Full-Stack Developer &amp; Product Builder</title>
         <meta
           name="description"
           content="Product-minded full-stack developer building practical software with React, TypeScript, Node.js and PostgreSQL, backed by 10+ years of construction project delivery."
@@ -34,7 +34,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta
           property="og:title"
-          content="Isaac Bell | Full-Stack Developer & Product Builder"
+          content="Isaac Moses Bell | Full-Stack Developer & Product Builder"
         />
         <meta
           property="og:description"

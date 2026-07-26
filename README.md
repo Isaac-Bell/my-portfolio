@@ -1,6 +1,6 @@
-# Isaac Bell — Portfolio
+# Isaac Moses Bell — Portfolio
 
-Personal portfolio for Isaac Bell: a product-minded full-stack developer with
+Personal portfolio for Isaac Moses Bell: a product-minded full-stack developer with
 more than a decade of construction delivery and project-management experience.
 
 The site presents software and construction as complementary disciplines:

@@ -23,7 +23,7 @@ const Navbar: React.FC = () => {
     <header className="site-header">
       <nav className="site-nav container-wide" aria-label="Primary navigation">
         <a className="brand-mark" href="#hero" onClick={() => setIsOpen(false)}>
-          Isaac Bell<span aria-hidden="true">.</span>
+          Isaac Moses Bell<span aria-hidden="true">.</span>
         </a>
 
         <button
