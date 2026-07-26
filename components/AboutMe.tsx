@@ -56,7 +56,8 @@ const AboutMe: React.FC = () => {
               </p>
               <p>
                 After intensive full-stack development training through Dev
-                Academy Aotearoa and an R&amp;D internship with Aimer Farming, I
+                Academy Aotearoa, an R&amp;D internship with Aimer Farming and a
+                technical support engineering role at COMS Systems Limited, I
                 continued building through NeonTrade—taking a complex private
                 project from product discovery and UX through data architecture,
                 deployment and live operations.

@@ -461,12 +461,11 @@ button {
 
 .axis-top {
   top: 54px;
-  right: 62px;
-  left: 70px;
-  justify-content: space-between;
+  right: 124px;
+  left: 88px;
+  height: 24px;
 }
 
-.axis-top span,
 .axis-left span {
   display: grid;
   width: 24px;
@@ -475,6 +474,34 @@ button {
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--background);
+}
+
+.axis-top span {
+  position: absolute;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--background);
+  transform: translateX(-50%);
+}
+
+.axis-top span:nth-child(1) {
+  left: 0;
+}
+
+.axis-top span:nth-child(2) {
+  left: 24%;
+}
+
+.axis-top span:nth-child(3) {
+  left: 58%;
+}
+
+.axis-top span:nth-child(4) {
+  left: 100%;
 }
 
 .axis-left {
@@ -529,10 +556,14 @@ button {
 }
 
 .structure-bay-two {
-  left: 35%;
+  left: 24%;
 }
 
 .structure-bay-three {
+  left: 58%;
+}
+
+.structure-bay-four {
   right: 0;
 }
 
@@ -686,10 +717,36 @@ button {
 }
 
 .dimension-horizontal {
-  right: 112px;
+  right: 124px;
   bottom: 54px;
-  left: 110px;
-  justify-content: space-between;
+  left: 88px;
+  display: grid;
+  grid-template-columns: 24fr 34fr 42fr;
+}
+
+.dimension-horizontal span {
+  position: relative;
+  padding-top: 5px;
+  border-top: 1px solid rgba(50, 215, 245, 0.32);
+  text-align: center;
+}
+
+.dimension-horizontal span::before,
+.dimension-horizontal span:last-child::after {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 6px;
+  background: rgba(50, 215, 245, 0.45);
+  content: "";
+}
+
+.dimension-horizontal span::before {
+  left: 0;
+}
+
+.dimension-horizontal span:last-child::after {
+  right: 0;
 }
 
 .dimension-vertical {
@@ -1736,8 +1793,8 @@ button {
   }
 
   .axis-top {
-    right: 40px;
-    left: 54px;
+    right: 64px;
+    left: 64px;
   }
 
   .axis-left {

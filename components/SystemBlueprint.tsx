@@ -26,7 +26,7 @@ const SystemBlueprint: React.FC = () => {
       </div>
 
       <div className="blueprint-axis axis-top">
-        {['A', 'B', 'C', 'D', 'E'].map((axis) => (
+        {['A', 'B', 'C', 'D'].map((axis) => (
           <span key={axis}>{axis}</span>
         ))}
       </div>
@@ -40,6 +40,7 @@ const SystemBlueprint: React.FC = () => {
         <div className="structure-bay structure-bay-one" />
         <div className="structure-bay structure-bay-two" />
         <div className="structure-bay structure-bay-three" />
+        <div className="structure-bay structure-bay-four" />
         <div className="structure-cross cross-one" />
         <div className="structure-cross cross-two" />
       </div>
@@ -63,9 +64,9 @@ const SystemBlueprint: React.FC = () => {
       </div>
 
       <div className="blueprint-dimension dimension-horizontal">
-        <span>7200</span>
-        <span>7200</span>
-        <span>7200</span>
+        <span>3600</span>
+        <span>5100</span>
+        <span>6300</span>
       </div>
       <div className="blueprint-dimension dimension-vertical">
         <span>+12.600</span>

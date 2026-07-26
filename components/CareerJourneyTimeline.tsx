@@ -5,6 +5,7 @@ import {
   faCode,
   faGraduationCap,
   faHammer,
+  faHeadset,
   faLaptopCode,
   faLayerGroup,
 } from '@fortawesome/free-solid-svg-icons'
@@ -25,6 +26,14 @@ const timelineData = [
     description:
       'Provide hands-on carpentry, contracting and project-management services across residential building work, coordinating scope, people, programme and quality.',
     icon: faBuilding,
+  },
+  {
+    date: 'Apr—Jun 2025',
+    category: 'Production software support',
+    title: 'Technical Support Engineer — COMS Systems Limited',
+    description:
+      'Provided advanced technical support, troubleshot complex customer issues and helped identify and resolve software bugs to maintain a smooth user experience.',
+    icon: faHeadset,
   },
   {
     date: 'Nov 2024—Feb 2025',
