@@ -8,10 +8,18 @@ const Footer: React.FC = () => {
   }, [])
   
   return (
-    <footer className="bg-gray-900 text-white py-4 text-center">
-      <p className="text-sm">© {date} Neon Portfolio. All Rights Reserved.</p>
+    <footer className="site-footer">
+      <div className="container-wide footer-inner">
+        <a className="brand-mark" href="#hero">
+          Isaac Bell<span aria-hidden="true">.</span>
+        </a>
+        <p>© {date} Isaac Bell. Built with purpose.</p>
+        <a href="#hero">
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
+      </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

@@ -1,107 +1,79 @@
 import React from 'react'
-
 import Image from 'next/image'
 
 const AboutMe: React.FC = () => {
+  const strengths = [
+    {
+      label: 'Construction',
+      value: '10+ years',
+      detail: 'Carpentry, contracting and project delivery',
+    },
+    {
+      label: 'Software',
+      value: 'Full stack',
+      detail: 'Frontend, services, data and deployment',
+    },
+    {
+      label: 'Product',
+      value: 'End to end',
+      detail: 'Discovery, roadmap, build, observe and iterate',
+    },
+  ]
+
   return (
-    <section
-      id="about-me"
-      className=" min-h-screen pb-30 bg-neutral-900 flex  items-center text-neutral-100"
-    >
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="flex flex-col md:flex-row gap-12 items-center">
-          {/* Left Side: Photo */}
-          <div className="w-full md:w-1/2">
-            <div className="bg-neutral-800 rounded-2xl overflow-hidden aspect-square flex items-center justify-center shadow-lg">
-              <span className="text-neutral-500 text-lg">
-                {/* Replace this placeholder with an actual photo */}
-                <Image
-                  src="/isaac.jpg"
-                  width={400}
-                  height={400}
-                  alt="Picture of the Author"
-                />
-              </span>
+    <section id="about" className="section about-section">
+      <div className="container-wide">
+        <div className="about-grid">
+          <div className="about-portrait-wrap">
+            <div className="about-measure measure-top">4000</div>
+            <div className="about-measure measure-side">4000</div>
+            <div className="about-portrait">
+              <Image
+                src="/isaac.jpg"
+                fill
+                sizes="(max-width: 840px) 88vw, 38vw"
+                alt="Isaac Bell"
+                priority={false}
+              />
             </div>
+            <span className="portrait-caption">Hamilton, New Zealand</span>
           </div>
 
-          {/* Right Side: Content */}
-          <div className="w-full md:w-1/2 space-y-8">
-            {/* About Me Intro */}
-            <div className="space-y-4">
-              <h2 className="text-3xl font-bold text-primary">About Me</h2>
-              <p className="text-neutral-300 leading-relaxed">
-                I&lsquo;m a passionate full-stack developer with 1+ years of
-                experience crafting web applications. My journey in tech started
-                with a hands on intensive Full Stack Web Development bootcamp,
-                and I&lsquo;ve since worked with various startups and enterprise
-                companies. I specialize in building scalable solutions and enjoy
-                tackling complex problems with elegant solutions.
+          <div className="about-copy">
+            <p className="eyebrow">Builder, in both senses</p>
+            <h2>Practical delivery experience, now applied to software.</h2>
+            <div className="about-body">
+              <p>
+                I&apos;m a qualified New Zealand carpenter and construction
+                project manager who now designs and ships software.
+              </p>
+              <p>
+                My construction career spans hands-on carpentry, supervision,
+                contracting, residential project management and client-side
+                representation. It taught me how to turn an idea into a workable
+                plan, coordinate people with different priorities, manage risk
+                and keep moving when real-world conditions change.
+              </p>
+              <p>
+                After intensive full-stack development training through Dev
+                Academy Aotearoa and an R&amp;D internship with Aimer Farming, I
+                continued building through NeonTrade—taking a complex private
+                project from product discovery and UX through data architecture,
+                deployment and live operations.
               </p>
             </div>
-
-            {/* Technical Skills */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-primary">
-                Technical Skills
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[
-                  { name: 'React', icon: 'fa-react' },
-                  { name: 'Node.js', icon: 'fa-node-js' },
-                  { name: 'Python', icon: 'fa-python' },
-                  { name: 'SQL', icon: 'fa-database' },
-                ].map((skill, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col items-center p-4 bg-neutral-800 rounded-lg shadow-sm hover:shadow-md transition-shadow"
-                  >
-                    <i
-                      className={`fa-brands ${skill.icon} text-3xl text-primary`}
-                    ></i>
-                    <span className="mt-2 text-sm text-neutral-300">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Career Highlights */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-primary">
-                Career Highlights
-              </h3>
-              <div className="space-y-4">
-                {[
-                  {
-                    title: 'Internship: Software Developer - Aimer Development',
-                    date: '2024 - Present',
-                  },
-                  {
-                    title: 'Full Stack Developer - Dev Academy Aotearoa',
-                    date: '2024',
-                  },
-                  {
-                    title: 'Construction Professional - New Zealand',
-                    date: '2013 - Present',
-                  },
-                ].map((highlight, index) => (
-                  <div key={index} className="flex gap-4 items-start">
-                    <div className="w-2 h-2 mt-2 rounded-full bg-primary"></div>
-                    <div>
-                      <h4 className="font-medium text-neutral-200">
-                        {highlight.title}
-                      </h4>
-                      <p className="text-sm text-neutral-400">
-                        {highlight.date}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
+        </div>
+
+        <div className="strength-grid">
+          {strengths.map((strength, index) => (
+            <article className="strength-card" key={strength.label}>
+              <span className="card-index">0{index + 1}</span>
+              <p>{strength.label}</p>
+              <h3>{strength.value}</h3>
+              <span>{strength.detail}</span>
+            </article>
+          ))}
         </div>
       </div>
     </section>

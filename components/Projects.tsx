@@ -3,60 +3,65 @@ import ProjectCard from './ProjectCard'
 
 const projects = [
   {
-    title: 'Aimer Farming App',
+    eyebrow: 'Independent product / 2025—Present',
+    title: 'NeonTrade',
     description:
-      'A full-stack pasture management solution with real-time inventory management and AI grazing plan generation.',
-    screenshotText: 'Project Screenshot',
-    screenshotUrl: '/AimerAppLogin.png',
-    technologies: ['react', 'node-js', 'type-script', 'docker'],
-    liveUrl: 'https://aimerapp.com/',
-    videoUrl: '/videos/Aimer-App-demo.mp4',
-    codeUrl: '#',
-  },
-  {
-    title: 'neonTrade',
-    description:
-      'Analytics and management platform for social media accounts with real-time data visualization.',
-    screenshotText: 'Project Screenshot',
-    technologies: ['react', 'node-js', 'docker'],
-    screenshotUrl: '/AimerAppLogin.png',
+      'A private, non-commercial research and automation platform for observing synthetic markets, testing signal ideas and operating configurable paper/live trading bots.',
+    highlights: [
+      'Real-time monitoring across 30+ markets',
+      'Configurable signals, regimes and bot lifecycle controls',
+      'High-volume PostgreSQL data and research workflows',
+    ],
+    technologies: [
+      'React',
+      'TypeScript',
+      'Node.js',
+      'PostgreSQL',
+      'WebSockets',
+      'Linux',
+    ],
     videoUrl: '/videos/neonTrade_version_0.33.mp4',
-    codeUrl: '#',
+    status: 'Private R&D project',
   },
   {
-    title: 'Weather App',
-    description: 'Real-time weather forecasting with location-based services.',
-    screenshotText: 'Project Screenshot',
-    technologies: ['js', 'html5', 'css3-alt'],
+    eyebrow: 'R&D internship / Nov 2024—Feb 2025',
+    title: 'Aimer Farming',
+    description:
+      'Agricultural software supporting pasture planning and farm workflows. I contributed within the R&D team to full-stack product work across internal and client-facing experiences.',
+    highlights: [
+      'Worked alongside lead developers in a product team',
+      'Contributed to modern web application workflows',
+      'Built experience in agricultural technology R&D',
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'APIs', 'Product R&D'],
     screenshotUrl: '/AimerAppLogin.png',
-    liveUrl: '#',
-    codeUrl: '#',
+    videoUrl: '/videos/Aimer-App-demo.mp4',
+    status: 'Professional experience',
   },
-  // Add more projects as needed
 ]
 
 const Projects: React.FC = () => {
   return (
-    <div id="projects" className="min-h-screen bg-neutral-50 py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-neutral-900 mb-12 text-center">
-          Featured Projects
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {projects.slice(0, 2).map((project, index) => (
-            <ProjectCard key={index} {...project} />
+    <section id="work" className="section projects-section">
+      <div className="container-wide">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2>Products built around real operational problems.</h2>
+          </div>
+          <p>
+            My strongest work sits where interfaces, backend systems, data and
+            product decisions all meet.
+          </p>
+        </div>
+
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.title} {...project} featured={index === 0} />
           ))}
         </div>
-        {/* <h3 className="text-2xl font-bold text-neutral-900 mb-8">
-          More Projects
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.slice(2).map((project, index) => (
-            <ProjectCard key={index} {...project} />
-          ))}
-        </div> */}
       </div>
-    </div>
+    </section>
   )
 }
 

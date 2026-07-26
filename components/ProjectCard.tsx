@@ -1,95 +1,138 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { createPortal } from 'react-dom'
+
 interface ProjectCardProps {
+  eyebrow: string
   title: string
   description: string
-  screenshotText: string
+  highlights: string[]
   screenshotUrl?: string
   technologies: string[]
   videoUrl?: string
-  liveUrl?: string
-  codeUrl?: string
+  status: string
+  featured?: boolean
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
+  eyebrow,
   title,
   description,
-  screenshotText,
+  highlights,
   screenshotUrl,
   technologies,
   videoUrl,
+  status,
+  featured = false,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const triggerButtonRef = useRef<HTMLButtonElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!isModalOpen) return
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsModalOpen(false)
+    }
+    const triggerButton = triggerButtonRef.current
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleEscape)
+    closeButtonRef.current?.focus()
+
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleEscape)
+      triggerButton?.focus()
+    }
+  }, [isModalOpen])
+
   return (
-    <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6">
-      <div className="bg-neutral-600 h-[300px] rounded-lg flex items-center justify-center text-white">
+    <article className={`project-card ${featured ? 'project-card-featured' : ''}`}>
+      <div className="project-media">
         {videoUrl ? (
           <video
             src={videoUrl}
-            className="w-full h-full object-cover"
+            aria-label={`${title} product demo`}
             autoPlay
             loop
             muted
+            playsInline
+            preload="metadata"
           />
         ) : (
           <Image
             src={screenshotUrl || '/default-image.png'}
-            alt={screenshotText}
-            height={100}
-            width={700}
+            alt={`${title} interface`}
+            fill
+            sizes="(max-width: 840px) 100vw, 50vw"
           />
         )}
+        <span className="project-status">{status}</span>
       </div>
-      <h3 className="text-2xl font-bold mt-6 mb-3">{title}</h3>
-      <p className="text-neutral-600 mb-4">{description}</p>
-      <div className="flex gap-3 mb-6">
-        {technologies.map((tech, index) => (
-          <i
-            key={index}
-            className={`fa-brands fa-${tech} text-2xl text-neutral-700`}
-          />
-        ))}
-      </div>
-      <div className="flex gap-4">
-        <div className="flex gap-4 mt-6">
+
+      <div className="project-content">
+        <p className="project-eyebrow">{eyebrow}</p>
+        <h3>{title}</h3>
+        <p className="project-description">{description}</p>
+
+        <ul className="project-highlights">
+          {highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+
+        <div className="technology-list" aria-label={`${title} technologies`}>
+          {technologies.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+        </div>
+
+        {videoUrl && (
           <button
+            ref={triggerButtonRef}
+            type="button"
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 transition"
+            className="project-demo-button"
           >
-            View Large
+            Watch product demo <span aria-hidden="true">↗</span>
           </button>
-        </div>
-        {/* {codeUrl && (
-          <a
-            href={codeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-2 border-2 border-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors"
-          >
-            View Code
-          </a>
-        )} */}
+        )}
       </div>
-      {/* Modal for Larger Video */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-50">
-          <div className="relative bg-gray-900 p-6 rounded-lg w-full max-w-4xl">
-            <button
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-2 right-2 text-white text-2xl"
-            >
-              ✕
-            </button>
-            <video
-              src={videoUrl}
-              controls
-              autoPlay
-              className="w-full h-auto rounded-lg"
-            />
-          </div>
-        </div>
-      )}
-    </div>
+
+      {isModalOpen &&
+        createPortal(
+          <div
+            className="media-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${title} product demo`}
+            onMouseDown={(event) => {
+              if (event.currentTarget === event.target) setIsModalOpen(false)
+            }}
+          >
+            <div className="media-modal-panel">
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="modal-close"
+                aria-label="Close product demo"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+              <video
+                src={videoUrl}
+                controls
+                autoPlay
+                playsInline
+              />
+            </div>
+          </div>,
+          document.body
+        )}
+    </article>
   )
 }
 
